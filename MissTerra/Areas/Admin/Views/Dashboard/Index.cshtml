@@ -1,0 +1,158 @@
+﻿@model MissTerra.Areas.Admin.Controllers.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Stats Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-box"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Total Products</h3>
+                <div class="stat-number">@Model.TotalProducts</div>
+                <div class="stat-desc">in inventory</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-cart"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Total Orders</h3>
+                <div class="stat-number">@Model.TotalOrders</div>
+                <div class="stat-desc">this month</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Total Users</h3>
+                <div class="stat-number">@Model.TotalUsers</div>
+                <div class="stat-desc">registered</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-currency-rupee"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Revenue</h3>
+                <div class="stat-number">₨ @Model.TotalRevenue.ToString("N0")</div>
+                <div class="stat-desc">total sales</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Orders -->
+    <div class="col-md-6">
+        <div class="content-card">
+            <h4 style="margin-bottom: 1.5rem; color: #2c3e50;">
+                <i class="bi bi-clock-history me-2" style="color: #d4a5a5;"></i>
+                Recent Orders
+            </h4>
+            @if (Model.RecentOrders.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Customer</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model.RecentOrders)
+                            {
+                                <tr>
+                                    <td>#@order.Id.ToString("D4")</td>
+                                    <td>@order.CustomerName</td>
+                                    <td>₨ @order.TotalAmount.ToString("N0")</td>
+                                    <td>
+                                        <span class="badge @(order.OrderStatus switch {
+                                            "Delivered" => "bg-success",
+                                            "Cancelled" => "bg-danger",
+                                            _ => "bg-warning"
+                                        })">@order.OrderStatus</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted text-center py-4">No recent orders</p>
+            }
+            <div class="text-end mt-3">
+                <a href="/Admin/Orders" class="btn-admin btn-admin-primary btn-admin-sm">
+                    View All Orders <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Stock Products -->
+    <div class="col-md-6">
+        <div class="content-card">
+            <h4 style="margin-bottom: 1.5rem; color: #2c3e50;">
+                <i class="bi bi-exclamation-triangle me-2" style="color: #d4a5a5;"></i>
+                Low Stock Products
+            </h4>
+            @if (Model.LowStockProducts.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Stock</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var product in Model.LowStockProducts)
+                            {
+                                <tr>
+                                    <td>@product.Name</td>
+                                    <td>
+                                        <span class="badge bg-danger">@product.StockQuantity</span>
+                                    </td>
+                                    <td>
+                                        <a href="/Admin/Products/Edit/@product.Id" class="btn-admin btn-admin-warning btn-admin-sm">
+                                            Restock
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted text-center py-4">All products in stock</p>
+            }
+            <div class="text-end mt-3">
+                <a href="/Admin/Products" class="btn-admin btn-admin-primary btn-admin-sm">
+                    Manage Products <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

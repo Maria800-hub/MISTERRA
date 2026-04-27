@@ -1,0 +1,139 @@
+﻿@model MissTerra.ViewModels.ContactViewModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<!-- Page Header -->
+<section class="page-header-contact">
+    <div class="container">
+        <h1 class="page-title-contact">Get in Touch</h1>
+        <p class="page-subtitle-contact">We'd love to hear from you</p>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section py-5">
+    <div class="container">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <div class="row">
+            <!-- Contact Information -->
+            <div class="col-lg-4 mb-4" data-aos="fade-right">
+                <div class="contact-info-card">
+                    <h3 class="contact-info-title">Contact Information</h3>
+
+                    <div class="contact-info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Email</h4>
+                            <a href="mailto:@Model.StoreEmail">@Model.StoreEmail</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Phone</h4>
+                            <a href="tel:@Model.StorePhone.Replace(" ", "")">@Model.StorePhone</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Address</h4>
+                            <p>@Model.StoreAddress</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-clock-fill"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Working Hours</h4>
+                            <p>@Model.WorkingHours</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-social">
+                        <h4>Follow Us</h4>
+                        <div class="social-links-contact">
+                            @foreach (var social in Model.SocialLinks)
+                            {
+                                <a href="@social.Url" class="social-link-contact" target="_blank" style="background-color: @social.Color;">
+                                    <i class="bi bi-@social.Icon"></i>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-8" data-aos="fade-left">
+                <div class="contact-form-card">
+                    <h3 class="form-title">Send us a Message</h3>
+
+                    <form asp-controller="ClientHome" asp-action="SendContactMessage" method="post" class="contact-form">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ContactForm.Name" class="form-label"></label>
+                                <input asp-for="ContactForm.Name" class="form-control" placeholder="Your full name" />
+                                <span asp-validation-for="ContactForm.Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ContactForm.Email" class="form-label"></label>
+                                <input asp-for="ContactForm.Email" class="form-control" placeholder="your.email@example.com" />
+                                <span asp-validation-for="ContactForm.Email" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ContactForm.Subject" class="form-label"></label>
+                            <input asp-for="ContactForm.Subject" class="form-control" placeholder="What is this regarding?" />
+                            <span asp-validation-for="ContactForm.Subject" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ContactForm.Message" class="form-label"></label>
+                            <textarea asp-for="ContactForm.Message" class="form-control" rows="6" placeholder="Your message..."></textarea>
+                            <span asp-validation-for="ContactForm.Message" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn-submit-contact">
+                            <i class="bi bi-send me-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section (Optional) -->
+<section class="map-section py-5 bg-light">
+    <div class="container">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d217964.69420982412!2d74.23291575!3d31.4826345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+                    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</section>

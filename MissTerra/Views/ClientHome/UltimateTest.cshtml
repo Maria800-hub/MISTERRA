@@ -1,0 +1,42 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ultimate Test</title>
+</head>
+<body>
+    <h1>🛒 Ultimate Cart Test Page</h1>
+
+    <div style="margin: 20px;">
+        <h3>Test with Different ID Formats:</h3>
+        <button onclick="testAdd(1)">Number: 1</button>
+        <button onclick="testAdd('2')">String: '2'</button>
+        <button onclick="testAdd('3')">String: '3'</button>
+        <button onclick="testAdd('4')">String: '4'</button>
+    </div>
+
+    <div id="result" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;"></div>
+
+    <script>
+        function testAdd(id) {
+            console.log('🧪 Testing with:', id, typeof id);
+
+            fetch('/ClientProduct/AddToCart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId: id, quantity: 1 })
+            })
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('result').innerHTML =
+                    '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                alert(data.message);
+            })
+            .catch(e => alert('Error: ' + e));
+        }
+    </script>
+</body>
+</html>

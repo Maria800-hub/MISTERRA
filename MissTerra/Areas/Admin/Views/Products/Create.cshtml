@@ -1,0 +1,122 @@
+﻿@model MissTerra.Models.Product
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Create New Product</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to List
+    </a>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <h5><i class="bi bi-exclamation-triangle"></i> Please fix the following errors:</h5>
+        <ul>
+            @foreach (var modelState in ViewData.ModelState.Values)
+            {
+                foreach (var error in modelState.Errors)
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            }
+        </ul>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data" id="createForm">
+                    @Html.AntiForgeryToken()
+
+                    @* ✅ IMPORTANT: Remove ImageUrl validation by adding this hidden field *@
+                    <input type="hidden" asp-for="ImageUrl" value="/images/placeholder.jpg" />
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Product Name *</label>
+                        <input asp-for="Name" class="form-control" required />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Price" class="form-label">Price (₨) *</label>
+                        <input asp-for="Price" class="form-control" type="number" step="0.01" required />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="SuitType" class="form-label">Suit Type *</label>
+                        <select asp-for="SuitType" class="form-control" required>
+                            <option value="">-- Select Type --</option>
+                            <option value="Two Piece">Two Piece</option>
+                            <option value="Three Piece">Three Piece</option>
+                        </select>
+                        <span asp-validation-for="SuitType" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="StockQuantity" class="form-label">Stock Quantity *</label>
+                        <input asp-for="StockQuantity" class="form-control" type="number" required />
+                        <span asp-validation-for="StockQuantity" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="imageFile" class="form-label">Product Image</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" id="imageFile" />
+                        <small class="text-muted">Select an image for the product</small>
+                        <div id="imagePreview" class="mt-2" style="display: none;">
+                            <img src="#" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 8px;" />
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            <i class="bi bi-save"></i> Create Product
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary ms-2">
+                            <i class="bi bi-x"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Image preview
+            $('#imageFile').change(function() {
+                const file = this.files[0];
+                if (file) {
+                    let reader = new FileReader();
+                    reader.onload = function(event) {
+                        $('#imagePreview').show();
+                        $('#imagePreview img').attr('src', event.target.result);
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Form submit loading state
+            $('#createForm').on('submit', function() {
+                $('#submitBtn').prop('disabled', true).html('<i class="bi bi-hourglass-split"></i> Creating...');
+            });
+        });
+    </script>
+}

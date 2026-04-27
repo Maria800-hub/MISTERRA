@@ -1,0 +1,154 @@
+﻿@model MissTerra.ViewModels.OrderHistoryViewModel
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<!-- Page Header -->
+<section class="page-header-slim">
+    <div class="color-bar"></div>
+    <div class="container">
+        <h1 class="page-title-slim">My Orders</h1>
+        <p class="page-subtitle-slim">View your order history and track your purchases</p>
+    </div>
+</section>
+
+<!-- Orders Section -->
+<section class="orders-section py-5">
+    <div class="container">
+        @if (!Model.Orders.Any())
+        {
+            <div class="empty-orders text-center py-5">
+                <i class="bi bi-box-seam display-1 text-muted"></i>
+                <h3 class="mt-3">No orders yet</h3>
+                <p class="text-muted">Looks like you haven't placed any orders yet.</p>
+                <a href="/ClientProduct" class="btn btn-primary mt-3">Start Shopping</a>
+            </div>
+        }
+        else
+        {
+            <div class="orders-list">
+                @foreach (var order in Model.Orders)
+                {
+                    <div class="order-card mb-4">
+                        <div class="order-header">
+                            <div>
+                                <span class="order-number">@order.OrderNumber</span>
+                                <span class="order-date">@order.OrderDate.ToString("dd MMM yyyy, hh:mm tt")</span>
+                            </div>
+                            <div>
+                                <span class="order-status @order.OrderStatus.ToLower()">
+                                    @order.OrderStatus
+                                </span>
+                            </div>
+                        </div>
+                        <div class="order-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Total Amount:</strong> ₨ @order.TotalAmount.ToString("N0")</p>
+                                    <p><strong>Items:</strong> @order.ItemCount</p>
+                                    <p><strong>Customer:</strong> @order.CustomerName</p>
+                                </div>
+                                <div class="col-md-6 text-md-end">
+                                    <a href="@Url.Action("Details", new { id = order.OrderId })" class="btn-view-order">
+                                        View Details <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<style>
+    .orders-section {
+        background: #f8f9fa;
+        min-height: 60vh;
+    }
+    
+    .order-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid #f0f0f0;
+        transition: all 0.3s ease;
+    }
+    
+        .order-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+        }
+    
+    .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #f0f0f0;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .order-number {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-right: 1rem;
+    }
+    
+    .order-date {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+    
+    .order-status {
+        padding: 0.3rem 1rem;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+    
+        .order-status.confirmed {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+    
+        .order-status.processing {
+            background: rgba(212, 165, 165, 0.1);
+            color: #d4a5a5;
+        }
+    
+        .order-status.shipped {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+    
+        .order-status.delivered {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+    
+        .order-status.cancelled {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+    
+    .btn-view-order {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1.5rem;
+        background: #d4a5a5;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+    
+        .btn-view-order:hover {
+            background: #c48b8b;
+            gap: 0.8rem;
+        }
+</style>

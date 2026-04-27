@@ -1,0 +1,230 @@
+﻿@model MissTerra.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<section class="hero-editorial">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+        <div class="carousel-inner">
+            @foreach (var product in Model.HeroProducts.Select((item, index) => new { Item = item, Index = index }))
+            {
+                <div class="carousel-item @(product.Index == 0 ? "active" : "")">
+                    <img src="@product.Item.ImageUrl"
+                         class="d-block w-100 hero-editorial-image"
+                         alt="@product.Item.Name"
+                         onerror="this.src='https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=85'">
+                    <div class="hero-editorial-text">
+                        <span class="hero-editorial-subtitle">NEW COLLECTION</span>
+                        <h1 class="hero-editorial-title">@product.Item.Name</h1>
+                        <p class="hero-editorial-description">@product.Item.Description</p>
+                        <a asp-controller="ClientProduct" asp-action="Details" asp-route-id="@product.Item.Id" class="hero-editorial-btn">
+                            Shop Now
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+    </div>
+</section>
+
+<!-- Featured Products - HARDCODED FIX -->
+<section class="featured-products-home py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-subtitle">CURATED SELECTION</span>
+            <h2 class="section-title">Featured Products</h2>
+        </div>
+
+        <div class="row g-4">
+            @{
+                int index = 1;
+            }
+            @foreach (var product in Model.FeaturedProducts.Take(8))
+            {
+                <div class="col-lg-3 col-md-4 col-6"
+                     data-product-id="@product.Id"
+                     data-product-index="@index">
+                    <div class="product-card-related">
+                        <div class="product-image-wrapper-related">
+                            <a href="@Url.Action("Details", "ClientProduct", new { id = product.Id })">
+                                <img src="@product.ImageUrl" class="product-image-related" alt="@product.Name">
+                            </a>
+                            <span class="product-badge-related @(product.SuitType == "Two Piece" ? "badge-two" : "badge-three")">
+                                @product.SuitType
+                            </span>
+                            <button class="quick-add-btn"
+                                    data-product-id="@product.Id"
+                                    title="Quick Add">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                        <div class="product-info-related">
+                            <h3 class="product-title-related">
+                                <a href="@Url.Action("Details", "ClientProduct", new { id = product.Id })">@product.Name</a>
+                            </h3>
+                            <p class="product-price-related">₨ @product.Price.ToString("N0")</p>
+                            <a href="@Url.Action("Details", "ClientProduct", new { id = product.Id })" class="btn-view-related">
+                                View Details <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                index++;
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Shop by Categories -->
+<section class="categories-cards py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-subtitle">SHOP BY</span>
+            <h2 class="section-title">Categories</h2>
+            <p class="section-description">Explore our collections designed for every occasion</p>
+        </div>
+
+        <h3 class="category-heading">Two Piece Collection</h3>
+        <div class="row g-4 mb-5">
+            @foreach (var product in Model.TwoPieceProducts.Take(4))
+            {
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="product-card-related">
+                        <div class="product-image-wrapper-related">
+                            <a href="@Url.Action("Details", "ClientProduct", new { id = product.Id })">
+                                <img src="@product.ImageUrl" class="product-image-related" alt="@product.Name" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500'">
+                            </a>
+                            <span class="product-badge-related @(product.SuitType == "Two Piece" ? "badge-two" : "badge-three")">
+                                @product.SuitType
+                            </span>
+                            <button class="quick-add-btn" onclick="cartManager.addToCart(@product.Id, 1, this)" title="Quick Add">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                        <div class="product-info-related">
+                            <h3 class="product-title-related">
+                                <a href="@Url.Action("Details", "ClientProduct", new { id = product.Id })">@product.Name</a>
+                            </h3>
+                            <div class="product-price-related">₨ @product.Price.ToString("N0")</div>
+                            <a href="@Url.Action("Details", "ClientProduct", new { id = product.Id })" class="btn-view-related">
+                                View Details <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <h3 class="category-heading">Three Piece Collection</h3>
+        <div class="row g-4">
+            @foreach (var product in Model.ThreePieceProducts.Take(4))
+            {
+                <div class="col-lg-3 col-md-4 col-6">
+                    <div class="product-card-related">
+                        <div class="product-image-wrapper-related">
+                            <a href="@Url.Action("Details", "ClientProduct", new { id = product.Id })">
+                                <img src="@product.ImageUrl" class="product-image-related" alt="@product.Name" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1618354691551-44de113f0164?w=500'">
+                            </a>
+                            <span class="product-badge-related @(product.SuitType == "Two Piece" ? "badge-two" : "badge-three")">
+                                @product.SuitType
+                            </span>
+                            <button class="quick-add-btn" onclick="cartManager.addToCart(@product.Id, 1, this)" title="Quick Add">
+                                <i class="bi bi-plus-lg"></i>
+                            </button>
+                        </div>
+                        <div class="product-info-related">
+                            <h3 class="product-title-related">
+                                <a href="@Url.Action("Details", "ClientProduct", new { id = product.Id })">@product.Name</a>
+                            </h3>
+                            <div class="product-price-related">₨ @product.Price.ToString("N0")</div>
+                            <a href="@Url.Action("Details", "ClientProduct", new { id = product.Id })" class="btn-view-related">
+                                View Details <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-controller="ClientProduct" asp-action="Index" class="category-view-link">
+                View All Categories <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-premium py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="newsletter-card-horizontal">
+                    <div class="row g-0 align-items-center">
+                        <div class="col-lg-6">
+                            <div class="newsletter-content">
+                                <div class="newsletter-icon-wrapper">
+                                    <i class="bi bi-envelope-paper"></i>
+                                </div>
+                                <h3 class="newsletter-title-premium">Join Our Inner Circle</h3>
+                                <p class="newsletter-desc-premium">Subscribe to receive exclusive updates on new collections, private sales, and styling inspiration.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="newsletter-form-wrapper">
+                                <form asp-controller="ClientHome" asp-action="Subscribe" method="post" class="newsletter-form-premium">
+                                    <div class="input-group">
+                                        <input type="email" class="form-control" placeholder="Your email address" name="email" required>
+                                        <button class="btn-subscribe-premium" type="submit">
+                                            Subscribe <i class="bi bi-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                    <small class="privacy-premium">We respect your privacy. Unsubscribe anytime.</small>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-luxury">
+    <div class="container">
+        <div class="footer-main-luxury">
+            <div class="row">
+                <div class="col-lg-4">
+                    <h4 class="footer-logo-luxury">MISSTERA</h4>
+                </div>
+                <div class="col-lg-4">
+                    <p class="footer-desc-luxury">
+                        Premium women's clothing store offering elegant and stylish pieces for the modern woman.
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-contact-luxury">
+                        <a href="mailto:subhanmaria16@gmail.com" class="contact-luxury">
+                            <i class="bi bi-envelope-fill"></i> subhanmaria16@gmail.com
+                        </a>
+                        <a href="tel:+923029341173" class="contact-luxury">
+                            <i class="bi bi-telephone-fill"></i> +92 302 9341173
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-luxury">
+            <p class="copyright-text-luxury">© 2026 Missterra. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

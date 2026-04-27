@@ -1,0 +1,1012 @@
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-4891bba6276sm85106295e9.0 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1184
+C: RCPT TO:<2023cs645@stu.uet.edu.pk>
+S: 250 2.1.0 OK 5b1f17b1804b1-4891bba6276sm85106295e9.0 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-4891bba6276sm85106295e9.0 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-4891bba6276sm85106295e9.0 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Tue, 21 Apr 2026 21:26:23 +0500
+C: Subject: Welcome to MISSTERA Newsletter!
+C: Message-Id: <EUTSL1YH2TU4.GTV878K1YVQR1@desktop-a4j50ju>
+C: To: 2023cs645@stu.uet.edu.pk
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1></div>
+C:                         <div class='content'>
+C:                             <h2>You're subscribed!</h2>
+C:                             <p>Thank you for subscribing to our newsletter.</p>
+C:                             <a href='https://localhost:44341/ClientProduct' class='button'>Shop Now</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1776788788 5b1f17b1804b1-4891bba6276sm85106295e9.0 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-4891bba6276sm85106295e9.0 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP ffacd0b85a97d-43fe4dc24cfsm38591135f8f.16 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1186
+C: RCPT TO:<zareentabassam39@gmail.com>
+S: 250 2.1.0 OK ffacd0b85a97d-43fe4dc24cfsm38591135f8f.16 - gsmtp
+S: 250 2.1.5 OK ffacd0b85a97d-43fe4dc24cfsm38591135f8f.16 - gsmtp
+C: DATA
+S: 354 Go ahead ffacd0b85a97d-43fe4dc24cfsm38591135f8f.16 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Tue, 21 Apr 2026 21:34:31 +0500
+C: Subject: Welcome to MISSTERA Newsletter!
+C: Message-Id: <LLESBA0I2TU4.I5AJX2UM8KDT1@desktop-a4j50ju>
+C: To: zareentabassam39@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1></div>
+C:                         <div class='content'>
+C:                             <h2>You're subscribed!</h2>
+C:                             <p>Thank you for subscribing to our newsletter.</p>
+C:                             <a href='https://localhost:44341/ClientProduct' class='button'>Shop Now</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1776789275 ffacd0b85a97d-43fe4dc24cfsm38591135f8f.16 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection ffacd0b85a97d-43fe4dc24cfsm38591135f8f.16 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP ffacd0b85a97d-43fe4c221cdsm39378246f8f.0 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1687 BODY=8BITMIME
+C: RCPT TO:<mariasubhan789@gmail.com>
+S: 250 2.1.0 OK ffacd0b85a97d-43fe4c221cdsm39378246f8f.0 - gsmtp
+S: 250 2.1.5 OK ffacd0b85a97d-43fe4c221cdsm39378246f8f.0 - gsmtp
+C: DATA
+S: 354 Go ahead ffacd0b85a97d-43fe4c221cdsm39378246f8f.0 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Tue, 21 Apr 2026 21:43:13 +0500
+C: Subject: Order Confirmation - #000015
+C: Message-Id: <GBK0NO2I2TU4.RW8BTDGOOOIE@desktop-a4j50ju>
+C: To: mariasubhan789@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello maria bibi,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000015</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 2,200</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1776789798 ffacd0b85a97d-43fe4c221cdsm39378246f8f.0 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection ffacd0b85a97d-43fe4c221cdsm39378246f8f.0 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP ffacd0b85a97d-43fe4cb1405sm38084470f8f.4 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1688 BODY=8BITMIME
+C: RCPT TO:<mariasubhan789@gmail.com>
+S: 250 2.1.0 OK ffacd0b85a97d-43fe4cb1405sm38084470f8f.4 - gsmtp
+S: 250 2.1.5 OK ffacd0b85a97d-43fe4cb1405sm38084470f8f.4 - gsmtp
+C: DATA
+S: 354 Go ahead ffacd0b85a97d-43fe4cb1405sm38084470f8f.4 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Tue, 21 Apr 2026 21:53:51 +0500
+C: Subject: Order Confirmation - #000017
+C: Message-Id: <72ZS5M5I2TU4.C80P76814O002@desktop-a4j50ju>
+C: To: mariasubhan789@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello maria bibi,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000017</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 7,199</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1776790434 ffacd0b85a97d-43fe4cb1405sm38084470f8f.4 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection ffacd0b85a97d-43fe4cb1405sm38084470f8f.4 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-488fb7b2634sm120455985e9.28 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1687 BODY=8BITMIME
+C: RCPT TO:<mariasubhan789@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-488fb7b2634sm120455985e9.28 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-488fb7b2634sm120455985e9.28 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-488fb7b2634sm120455985e9.28 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Tue, 21 Apr 2026 21:55:21 +0500
+C: Subject: Order Confirmation - #000018
+C: Message-Id: <ND05116I2TU4.RTZZ6MPOU2IY@desktop-a4j50ju>
+C: To: mariasubhan789@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello maria bibi,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000018</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 5,199</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1776790524 5b1f17b1804b1-488fb7b2634sm120455985e9.28 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-488fb7b2634sm120455985e9.28 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-488fc14a61asm352306725e9.15 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1683 BODY=8BITMIME
+C: RCPT TO:<zareentabassam39@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-488fc14a61asm352306725e9.15 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-488fc14a61asm352306725e9.15 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-488fc14a61asm352306725e9.15 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Tue, 21 Apr 2026 21:58:00 +0500
+C: Subject: Order Confirmation - #000019
+C: Message-Id: <2A09BR6I2TU4.MVEN76FT56FT@desktop-a4j50ju>
+C: To: zareentabassam39@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello zara,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000019</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 2,200</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1776790685 5b1f17b1804b1-488fc14a61asm352306725e9.15 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-488fc14a61asm352306725e9.15 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-488fc1c773fsm430494505e9.12 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1686 BODY=8BITMIME
+C: RCPT TO:<khadijaabbas619@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-488fc1c773fsm430494505e9.12 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-488fc1c773fsm430494505e9.12 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-488fc1c773fsm430494505e9.12 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Tue, 21 Apr 2026 22:38:33 +0500
+C: Subject: Order Confirmation - #000020
+C: Message-Id: <EDKZSXHI2TU4.L0CT2WV0J1ZN1@desktop-a4j50ju>
+C: To: khadijaabbas619@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello khadija,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000020</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 5,199</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1776793117 5b1f17b1804b1-488fc1c773fsm430494505e9.12 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-488fc1c773fsm430494505e9.12 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-48a5d27d6casm16545795e9.27 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1187
+C: RCPT TO:<fatimaishaq121104@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-48a5d27d6casm16545795e9.27 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-48a5d27d6casm16545795e9.27 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-48a5d27d6casm16545795e9.27 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Thu, 23 Apr 2026 10:57:31 +0500
+C: Subject: Welcome to MISSTERA Newsletter!
+C: Message-Id: <NLC0IJ6Z2TU4.XUNJDEGK6ZKG3@desktop-a4j50ju>
+C: To: fatimaishaq121104@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1></div>
+C:                         <div class='content'>
+C:                             <h2>You're subscribed!</h2>
+C:                             <p>Thank you for subscribing to our newsletter.</p>
+C:                             <a href='https://localhost:44341/ClientProduct' class='button'>Shop Now</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1776923856 5b1f17b1804b1-48a5d27d6casm16545795e9.27 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-48a5d27d6casm16545795e9.27 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-48a575ad67asm141088415e9.2 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1687 BODY=8BITMIME
+C: RCPT TO:<fatimaishaq121104@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-48a575ad67asm141088415e9.2 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-48a575ad67asm141088415e9.2 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-48a575ad67asm141088415e9.2 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Thu, 23 Apr 2026 10:59:34 +0500
+C: Subject: Order Confirmation - #000021
+C: Message-Id: <KQ6EU37Z2TU4.821MHBKSKUDP2@desktop-a4j50ju>
+C: To: fatimaishaq121104@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello FATIMA,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000021</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 5,199</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1776923978 5b1f17b1804b1-48a575ad67asm141088415e9.2 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-48a575ad67asm141088415e9.2 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-4891bba6276sm177855745e9.0 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1185
+C: RCPT TO:<aleezasadique40@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-4891bba6276sm177855745e9.0 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-4891bba6276sm177855745e9.0 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-4891bba6276sm177855745e9.0 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Fri, 24 Apr 2026 13:57:11 +0500
+C: Subject: Welcome to MISSTERA Newsletter!
+C: Message-Id: <UG2R5ZKB3TU4.Y21RESFVRRR52@desktop-a4j50ju>
+C: To: aleezasadique40@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1></div>
+C:                         <div class='content'>
+C:                             <h2>You're subscribed!</h2>
+C:                             <p>Thank you for subscribing to our newsletter.</p>
+C:                             <a href='https://localhost:44341/ClientProduct' class='button'>Shop Now</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1777021035 5b1f17b1804b1-4891bba6276sm177855745e9.0 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-4891bba6276sm177855745e9.0 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-488fc1c0354sm536862855e9.11 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1685 BODY=8BITMIME
+C: RCPT TO:<alezasadique40@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-488fc1c0354sm536862855e9.11 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-488fc1c0354sm536862855e9.11 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-488fc1c0354sm536862855e9.11 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Fri, 24 Apr 2026 13:59:51 +0500
+C: Subject: Order Confirmation - #000022
+C: Message-Id: <M4NINPLB3TU4.B3NHCB2IP4572@desktop-a4j50ju>
+C: To: alezasadique40@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello aleezay,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000022</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 5,199</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1777021194 5b1f17b1804b1-488fc1c0354sm536862855e9.11 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-488fc1c0354sm536862855e9.11 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-488fc1cfbf2sm608779865e9.15 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.12]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1685 BODY=8BITMIME
+C: RCPT TO:<khadijaabbas619@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-488fc1cfbf2sm608779865e9.15 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-488fc1cfbf2sm608779865e9.15 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-488fc1cfbf2sm608779865e9.15 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Fri, 24 Apr 2026 17:28:36 +0500
+C: Subject: Order Confirmation - #000023
+C: Message-Id: <MQ69197D3TU4.KASMBJ741AYA@desktop-a4j50ju>
+C: To: khadijaabbas619@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello khadija,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000023</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 2,200</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1777033720 5b1f17b1804b1-488fc1cfbf2sm608779865e9.15 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-488fc1cfbf2sm608779865e9.15 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-488fb7b2716sm208775855e9.30 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.25]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.25]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1683 BODY=8BITMIME
+C: RCPT TO:<mariasubhan789@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-488fb7b2716sm208775855e9.30 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-488fb7b2716sm208775855e9.30 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-488fb7b2716sm208775855e9.30 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Sat, 25 Apr 2026 18:44:55 +0500
+C: Subject: Order Confirmation - #000027
+C: Message-Id: <YR9ZC7TO3TU4.HNWLQ4IGDDPE@desktop-a4j50ju>
+C: To: mariasubhan789@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello Maria,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000027</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 10,200</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1777124700 5b1f17b1804b1-488fb7b2716sm208775855e9.30 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-488fb7b2716sm208775855e9.30 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP ffacd0b85a97d-43fe4cb1405sm68112545f8f.4 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.25]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.25]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1683 BODY=8BITMIME
+C: RCPT TO:<mariasubhan789@gmail.com>
+S: 250 2.1.0 OK ffacd0b85a97d-43fe4cb1405sm68112545f8f.4 - gsmtp
+S: 250 2.1.5 OK ffacd0b85a97d-43fe4cb1405sm68112545f8f.4 - gsmtp
+C: DATA
+S: 354 Go ahead ffacd0b85a97d-43fe4cb1405sm68112545f8f.4 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Sat, 25 Apr 2026 18:46:35 +0500
+C: Subject: Order Confirmation - #000028
+C: Message-Id: <3758YNTO3TU4.KCWDVUZVDF5G3@desktop-a4j50ju>
+C: To: mariasubhan789@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello Maria,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000028</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 2,200</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1777124800 ffacd0b85a97d-43fe4cb1405sm68112545f8f.4 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection ffacd0b85a97d-43fe4cb1405sm68112545f8f.4 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-48a5aa3ae83sm521697155e9.12 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.25]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.25]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1683 BODY=8BITMIME
+C: RCPT TO:<mariasubhan789@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-48a5aa3ae83sm521697155e9.12 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-48a5aa3ae83sm521697155e9.12 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-48a5aa3ae83sm521697155e9.12 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Sat, 25 Apr 2026 19:01:07 +0500
+C: Subject: Order Confirmation - #000029
+C: Message-Id: <YN6O3OXO3TU4.R6C791YX1UC31@desktop-a4j50ju>
+C: To: mariasubhan789@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello Maria,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000029</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 9,199</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1777125672 5b1f17b1804b1-48a5aa3ae83sm521697155e9.12 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-48a5aa3ae83sm521697155e9.12 - gsmtp
+Connected to smtp://smtp.gmail.com:587/?starttls=always
+S: 220 smtp.gmail.com ESMTP 5b1f17b1804b1-488fb75a913sm202589685e9.12 - gsmtp
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.25]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-STARTTLS
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: STARTTLS
+S: 220 2.0.0 Ready to start TLS
+C: EHLO DESKTOP-A4J50JU
+S: 250-smtp.gmail.com at your service, [111.68.102.25]
+S: 250-SIZE 35882577
+S: 250-8BITMIME
+S: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+S: 250-ENHANCEDSTATUSCODES
+S: 250-PIPELINING
+S: 250-CHUNKING
+S: 250 SMTPUTF8
+C: AUTH PLAIN ********
+S: 235 2.7.0 Accepted
+C: MAIL FROM:<mariasubhan789@gmail.com> SIZE=1683 BODY=8BITMIME
+C: RCPT TO:<mariasubhan789@gmail.com>
+S: 250 2.1.0 OK 5b1f17b1804b1-488fb75a913sm202589685e9.12 - gsmtp
+S: 250 2.1.5 OK 5b1f17b1804b1-488fb75a913sm202589685e9.12 - gsmtp
+C: DATA
+S: 354 Go ahead 5b1f17b1804b1-488fb75a913sm202589685e9.12 - gsmtp
+C: From: MISSTERA <mariasubhan789@gmail.com>
+C: Date: Sat, 25 Apr 2026 19:01:49 +0500
+C: Subject: Order Confirmation - #000030
+C: Message-Id: <23EV0VXO3TU4.MRB1PEFNN45Q2@desktop-a4j50ju>
+C: To: mariasubhan789@gmail.com
+C: MIME-Version: 1.0
+C: Content-Type: text/html; charset=utf-8
+C: Content-Transfer-Encoding: 8bit
+C: 
+C: 
+C:                 <!DOCTYPE html>
+C:                 <html>
+C:                 <head><style>body{font-family:Arial,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#d4a5a5;padding:20px;text-align:center;color:white}.order-details{background:#f8f9fa;padding:15px;border-radius:5px}.button{background:#d4a5a5;color:white;padding:10px 20px;text-decoration:none;border-radius:5px}</style></head>
+C:                 <body>
+C:                     <div class='container'>
+C:                         <div class='header'><h1>MISSTERA</h1><p>Thank you for your order!</p></div>
+C:                         <div class='content'>
+C:                             <h2>Hello Maria,</h2>
+C:                             <p>Your order has been confirmed.</p>
+C:                             <div class='order-details'>
+C:                                 <h3>Order Details</h3>
+C:                                 <p><strong>Order Number:</strong> #000030</p>
+C:                                 <p><strong>Total Amount:</strong> ₨ 3,200</p>
+C:                                 <p><strong>Status:</strong> Confirmed</p>
+C:                             </div>
+C:                             <a href='https://localhost:44341/ClientOrder/History' class='button'>View Order</a>
+C:                         </div>
+C:                     </div>
+C:                 </body>
+C:                 </html>
+C:             
+C: .
+S: 250 2.0.0 OK  1777125713 5b1f17b1804b1-488fb75a913sm202589685e9.12 - gsmtp
+C: QUIT
+S: 221 2.0.0 closing connection 5b1f17b1804b1-488fb75a913sm202589685e9.12 - gsmtp

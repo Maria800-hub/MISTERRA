@@ -1,0 +1,6 @@
+﻿namespace MissTerra.wwwroot.sounds
+{
+    public class notification
+    {
+    }
+}

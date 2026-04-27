@@ -1,0 +1,271 @@
+﻿@model MissTerra.ViewModels.CartViewModel
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<!-- Cart Page Header -->
+<section class="cart-header py-4">
+    <div class="container">
+        <h1 class="cart-title">Shopping Cart</h1>
+        <p class="cart-subtitle">Review and update your items before checkout</p>
+    </div>
+</section>
+
+<!-- Cart Main Section -->
+<section class="cart-section py-4">
+    <div class="container">
+        <div id="cart-container">
+            @if (!Model.CartItems.Any())
+            {
+                <div class="empty-cart text-center py-5">
+                    <i class="bi bi-bag-x display-1 text-muted"></i>
+                    <h3 class="mt-3">Your cart is empty</h3>
+                    <p class="text-muted">Looks like you haven't added anything to your cart yet.</p>
+                    <a href="/ClientProduct" class="btn-shop-now mt-3">Continue Shopping</a>
+                </div>
+            }
+            else
+            {
+                <!-- Cart Items List -->
+                <div class="cart-items-list">
+                    <!-- Cart Header Row -->
+                    <div class="cart-header-row d-none d-md-flex">
+                        <div class="row w-100">
+                            <div class="col-md-2">Product</div>
+                            <div class="col-md-3">Details</div>
+                            <div class="col-md-2">Price</div>
+                            <div class="col-md-2">Quantity</div>
+                            <div class="col-md-2">Subtotal</div>
+                            <div class="col-md-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cart Items -->
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <div class="cart-item" id="cart-item-@item.ProductId">
+                            <div class="row align-items-center">
+                                <div class="col-md-2 col-4">
+                                    <img src="@item.ImageUrl" class="cart-item-image" alt="@item.ProductName"
+                                         onerror="this.src='https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=200'">
+                                </div>
+                                <div class="col-md-3 col-8">
+                                    <h4 class="cart-item-name">@item.ProductName</h4>
+                                    <p class="cart-item-type">
+                                        <span class="badge @(item.SuitType == "Two Piece" ? "badge-two" : "badge-three")">
+                                            @item.SuitType
+                                        </span>
+                                    </p>
+                                </div>
+                                <div class="col-md-2 col-4">
+                                    <span class="cart-item-price">₨ @item.Price.ToString("N0")</span>
+                                </div>
+                                <div class="col-md-2 col-4">
+                                    <div class="cart-quantity">
+                                        <button class="qty-btn" onclick="updateQuantity(@item.ProductId, @(item.Quantity - 1))">-</button>
+                                        <input type="number" id="qty-@item.ProductId" value="@item.Quantity" min="1" max="@item.MaxStock"
+                                               onchange="updateQuantity(@item.ProductId, this.value)">
+                                        <button class="qty-btn" onclick="updateQuantity(@item.ProductId, @(item.Quantity + 1))">+</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-2 col-4">
+                                    <span class="cart-item-subtotal">₨ @item.Subtotal.ToString("N0")</span>
+                                </div>
+                                <div class="col-md-1 col-4">
+                                    <button class="cart-item-remove" onclick="removeFromCart(@item.ProductId)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+                    <div class="row justify-content-end">
+                        <div class="col-lg-5 col-md-7">
+                            <div class="summary-box">
+                                <h3 class="summary-title">Order Summary</h3>
+
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span>₨ @Model.Subtotal.ToString("N0")</span>
+                                </div>
+
+                                <div class="summary-row">
+                                    <span>Shipping:</span>
+                                    <span>
+                                        @if (Model.Shipping == 0)
+                                        {
+                                            <span class="free-shipping">Free</span>
+                                        }
+                                        else
+                                        {
+                                            <span>₨ @Model.Shipping.ToString("N0")</span>
+                                        }
+                                    </span>
+                                </div>
+
+                                @if (Model.AmountForFreeShipping > 0)
+                                {
+                                    <div class="free-shipping-progress">
+                                        <p class="progress-text">
+                                            Add ₨ @Model.AmountForFreeShipping.ToString("N0") more for
+                                            <span class="free-highlight">FREE shipping</span>
+                                        </p>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: @((Model.Subtotal / Model.FreeShippingThreshold * 100))%"></div>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="free-shipping-eligible">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        <span>Your order qualifies for FREE shipping!</span>
+                                    </div>
+                                }
+
+                                <div class="summary-total">
+                                    <span>Total:</span>
+                                    <span class="total-amount">₨ @Model.Total.ToString("N0")</span>
+                                </div>
+
+                                <div class="cart-actions">
+                                    <a href="/ClientProduct" class="btn-continue">
+                                        <i class="bi bi-arrow-left"></i>
+                                        Continue Shopping
+                                    </a>
+                                    <a href="/ClientOrder/Checkout" class="btn-checkout">
+                                        Proceed to Checkout
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Update quantity
+        function updateQuantity(productId, newQuantity) {
+            newQuantity = parseInt(newQuantity);
+            if (newQuantity < 1) return;
+
+            fetch('/ClientCart/UpdateCart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    productId: productId,
+                    quantity: newQuantity
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Update the cart container with new HTML
+                    document.getElementById('cart-container').innerHTML = data.html;
+
+                    // Update cart badge in navbar
+                    updateCartBadge();
+
+                    // Show success message
+                    showNotification('Cart updated successfully!', 'success');
+                } else {
+                    showNotification(data.message || 'Error updating cart', 'error');
+                }
+            })
+            .catch(error => {
+                showNotification('Error updating cart', 'error');
+            });
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            if (!confirm('Are you sure you want to remove this item?')) return;
+
+            fetch('/ClientCart/RemoveFromCart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ productId: productId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('cart-container').innerHTML = data.html;
+                    updateCartBadge();
+                    showNotification('Item removed from cart', 'success');
+                } else {
+                    showNotification(data.message || 'Error removing item', 'error');
+                }
+            })
+            .catch(error => {
+                showNotification('Error removing item', 'error');
+            });
+        }
+
+        // Clear entire cart
+        function clearCart() {
+            if (!confirm('Are you sure you want to clear your entire cart?')) return;
+
+            fetch('/ClientCart/ClearCart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = data.redirectUrl;
+                }
+            });
+        }
+
+        // Update cart badge in navbar
+        function updateCartBadge() {
+            fetch('/ClientCart/GetCartCount')
+                .then(response => response.json())
+                .then(data => {
+                    const cartIcon = document.querySelector('.nav-icon-luxury.cart-icon .cart-count-luxury');
+                    if (cartIcon) {
+                        cartIcon.textContent = data.count;
+                    } else if (data.count > 0) {
+                        const cartLink = document.querySelector('.nav-icon-luxury.cart-icon');
+                        if (cartLink) {
+                            const badge = document.createElement('span');
+                            badge.className = 'cart-count-luxury';
+                            badge.textContent = data.count;
+                            cartLink.appendChild(badge);
+                        }
+                    }
+                });
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="bi bi-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.classList.add('fade-out');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+}

@@ -1,0 +1,51 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MissTerra.Data;
+using MissTerra.Models;  // ✅ IMPORTANT: Add this for Order and Product models
+
+namespace MissTerra.Areas.Admin.Controllers
+{
+    [Area("Admin")]
+    [Authorize(Roles = "Admin")]
+    public class DashboardController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+
+        public DashboardController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var stats = new DashboardViewModel
+            {
+                TotalProducts = await _context.Products.CountAsync(),
+                TotalOrders = await _context.Orders.CountAsync(),
+                TotalUsers = await _context.Users.CountAsync(),
+                TotalRevenue = await _context.Orders.SumAsync(o => o.TotalAmount),
+                RecentOrders = await _context.Orders
+                    .Include(o => o.OrderItems)
+                    .OrderByDescending(o => o.OrderDate)
+                    .Take(5)
+                    .ToListAsync(),
+                LowStockProducts = await _context.Products
+                    .Where(p => p.StockQuantity <= 5)
+                    .ToListAsync()
+            };
+
+            return View(stats);
+        }
+    }
+
+    public class DashboardViewModel
+    {
+        public int TotalProducts { get; set; }
+        public int TotalOrders { get; set; }
+        public int TotalUsers { get; set; }
+        public decimal TotalRevenue { get; set; }
+        public List<Order> RecentOrders { get; set; } = new List<Order>();  // ✅ Fixed initialization
+        public List<Product> LowStockProducts { get; set; } = new List<Product>();  // ✅ Fixed initialization
+    }
+}

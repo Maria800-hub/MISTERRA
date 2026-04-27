@@ -1,0 +1,86 @@
+﻿@model List<MissTerra.Models.NewsletterSubscriber>
+@{
+    ViewData["Title"] = "Newsletter Subscribers";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Newsletter Subscribers</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#sendEmailModal">
+        <i class="bi bi-envelope-paper"></i> Send Mass Email
+    </button>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Total Subscribers: @ViewBag.SubscriberCount</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Subscribed Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var subscriber in Model)
+                    {
+                        <tr>
+                            <td>@subscriber.Email</td>
+                            <td>@subscriber.SubscribedAt.ToString("dd MMM yyyy, hh:mm tt")</td>
+                            <td>
+                                @if (subscriber.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactive</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Send Email Modal -->
+<div class="modal fade" id="sendEmailModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="SendMassEmail" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title">Send Email to All Subscribers</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <input type="text" name="subject" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea name="message" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Button Text</label>
+                        <input type="text" name="buttonText" class="form-control" value="Learn More" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Button Link</label>
+                        <input type="url" name="buttonLink" class="form-control" value="https://localhost:44341/ClientProduct" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Send to @ViewBag.SubscriberCount Subscribers</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

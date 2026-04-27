@@ -1,0 +1,197 @@
+﻿@model MissTerra.ViewModels.ProductViewModel
+@{
+    ViewData["Title"] = "Shop";
+}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Shop Collection</h1>
+        <p class="page-description">Discover our curated selection of elegant pieces</p>
+    </div>
+</section>
+
+<!-- Filters Bar -->
+<section class="filters-bar">
+    <div class="container">
+        <div class="filters-wrapper">
+            <!-- Category Filter -->
+            <div class="filter-group">
+                <label for="categoryFilter">Category:</label>
+                <select id="categoryFilter" class="filter-select" onchange="applyFilters()">
+                    @foreach (var cat in Model.Categories)
+                    {
+                        if (cat == Model.SelectedCategory)
+                        {
+                            <option value="@cat" selected>@cat</option>
+                        }
+                        else
+                        {
+                            <option value="@cat">@cat</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <!-- Sort Filter -->
+            <div class="filter-group">
+                <label for="sortFilter">Sort by:</label>
+                <select id="sortFilter" class="filter-select" onchange="applyFilters()">
+                    @foreach (var option in Model.SortOptions)
+                    {
+                        if (option.Value == Model.SortBy)
+                        {
+                            <option value="@option.Value" selected>@option.Text</option>
+                        }
+                        else
+                        {
+                            <option value="@option.Value">@option.Text</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <!-- Search -->
+            <div class="filter-group search-group">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search products..." value="@Model.SearchQuery">
+                <button class="search-btn" onclick="applyFilters()">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+
+            <!-- Results Count -->
+            <div class="results-count">
+                Showing @Model.Products.Count of @Model.TotalProducts products
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Grid -->
+<section class="products-grid-section py-5">
+    <div class="container">
+        @if (!Model.Products.Any())
+        {
+            <div class="no-products text-center py-5">
+                <i class="bi bi-emoji-frown display-1 text-muted"></i>
+                <h3 class="mt-3">No products found</h3>
+                <p class="text-muted">Try adjusting your filters or search query.</p>
+                <a href="@Url.Action("Index")" class="btn-clear-filters mt-3">Clear All Filters</a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var product in Model.Products)
+                {
+                    <div class="col-lg-3 col-md-4 col-6" data-aos="fade-up" data-aos-delay="@(100 * product.Id)">
+                        <div class="product-card-shop">
+                            <div class="product-image-wrapper-shop">
+                                <img src="@product.ImageUrl"
+                                     class="product-image-shop"
+                                     alt="@product.Name"
+                                     onerror="this.src='https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500'">
+
+                                <!-- Suit Type Badge -->
+                                <span class="product-badge-shop @(product.SuitType == "Two Piece" ? "badge-two" : "badge-three")">
+                                    @product.SuitType
+                                </span>
+
+                                <!-- Hover Actions -->
+                                <div class="product-actions-shop">
+                                    <a href="@Url.Action("Details", new { id = product.Id })" class="action-btn-shop view-btn" title="Quick View">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <button class="action-btn-shop cart-btn"
+                                            data-product-id="@product.Id"
+                                            onclick="cartManager.addToCart(@product.Id, 1, this)"
+                                            title="Add to Cart">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-info-shop">
+                                <h3 class="product-title-shop">@product.Name</h3>
+                                <div class="product-price-shop">₨ @product.Price.ToString("N0")</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Pagination - FIXED VERSION -->
+            if (Model.TotalPages > 1)
+            {
+                <div class="pagination-wrapper mt-5">
+                    <nav aria-label="Product pagination">
+                        <ul class="pagination justify-content-center">
+                            <!-- Previous Button -->
+                            <li class="page-item @(Model.PageNumber == 1 ? "disabled" : "")">
+                                <a class="page-link" href="@GetPageUrl(Model.PageNumber - 1)" aria-label="Previous">
+                                    <i class="bi bi-chevron-left"></i>
+                                </a>
+                            </li>
+
+                            <!-- Page Numbers -->
+                            @for (int i = 1; i <= Model.TotalPages; i++)
+                            {
+                                if (i == Model.PageNumber)
+                                {
+                                    <li class="page-item active"><span class="page-link">@i</span></li>
+                                }
+                                else
+                                {
+                                    <li class="page-item"><a class="page-link" href="@GetPageUrl(i)">@i</a></li>
+                                }
+                            }
+
+                            <!-- Next Button -->
+                            <li class="page-item @(Model.PageNumber == Model.TotalPages ? "disabled" : "")">
+                                <a class="page-link" href="@GetPageUrl(Model.PageNumber + 1)" aria-label="Next">
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            }
+        }
+    </div>
+</section>
+
+@functions {
+    string GetPageUrl(int page)
+    {
+        var url = Url.Action("Index", new
+        {
+            category = Model.SelectedCategory,
+            search = Model.SearchQuery,
+            sort = Model.SortBy,
+            page = page,
+            pageSize = Model.PageSize
+        });
+        return url ?? "#";
+    }
+}
+
+<script>
+    function applyFilters() {
+        var category = document.getElementById('categoryFilter').value;
+        var sort = document.getElementById('sortFilter').value;
+        var search = document.getElementById('searchInput').value;
+
+        var url = '@Url.Action("Index")' + '?category=' + encodeURIComponent(category) +
+                  '&sort=' + encodeURIComponent(sort) +
+                  '&search=' + encodeURIComponent(search) +
+                  '&page=1';
+
+        window.location.href = url;
+    }
+
+    // Enter key in search
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            applyFilters();
+        }
+    });
+</script>

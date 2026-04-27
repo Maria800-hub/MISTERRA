@@ -1,0 +1,70 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Hubs\NotificationHub.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\.gitignore" />
+    <None Include="wwwroot\images\p1.jpg" />
+    <None Include="wwwroot\images\p10.jpg" />
+    <None Include="wwwroot\images\p11.jpg" />
+    <None Include="wwwroot\images\p12.jpg" />
+    <None Include="wwwroot\images\p13.jpg" />
+    <None Include="wwwroot\images\p14.jpg" />
+    <None Include="wwwroot\images\p15.jpg" />
+    <None Include="wwwroot\images\p16.jpg" />
+    <None Include="wwwroot\images\p17.jpg" />
+    <None Include="wwwroot\images\p19.jpg" />
+    <None Include="wwwroot\images\p2.jpg" />
+    <None Include="wwwroot\images\p20.jpg" />
+    <None Include="wwwroot\images\p21jpg" />
+    <None Include="wwwroot\images\p22.jpg" />
+    <None Include="wwwroot\images\p3.jpg" />
+    <None Include="wwwroot\images\p4.jpg" />
+    <None Include="wwwroot\images\p5.jpg" />
+    <None Include="wwwroot\images\p6.jpg" />
+    <None Include="wwwroot\images\p7.jpg" />
+    <None Include="wwwroot\images\p8.jpg" />
+    <None Include="wwwroot\images\p9.jpg" />
+    <None Include="wwwroot\images\p23.jpg" />
+    <None Include="wwwroot\images\p24.jpg" />
+    <None Include="wwwroot\images\pexels-dhanno-36104908.jpg" />
+    <None Include="wwwroot\images\pexels-dhanno-36104974.jpg" />
+    <None Include="wwwroot\images\pexels-mk-1182794846-22064201.jpg" />
+    <None Include="wwwroot\images\pexels-mk-1182794846-22064216.jpg" />
+    <None Include="wwwroot\images\pexels-mk-1182794846-22064220.jpg" />
+    <None Include="wwwroot\images\pexels-premsinghtanwar-25730395.jpg" />
+    <None Include="wwwroot\images\pexels-suits-me-online-28485779-7200995.jpg" />
+    <None Include="wwwroot\images\shopkundusa-woman-7702899_1920.jpg" />
+    <None Include="wwwroot\images\suitsmeonline-ladies-dress-wear-6097570_1920.jpg" />
+    <None Include="wwwroot\images\u_r8iammwi18-pakistani-clothing-brand-10115393_1920.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AspNetCoreRateLimit" Version="5.0.0" />
+    <PackageReference Include="Hangfire" Version="1.8.23" />
+    <PackageReference Include="MailKit" Version="4.16.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.10" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.2.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.10">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.10">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="MimeKit" Version="4.16.0" />
+    <PackageReference Include="SendGrid" Version="9.29.3" />
+    <PackageReference Include="Stripe.net" Version="45.4.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,210 @@
+﻿@model MissTerra.ViewModels.ProductDetailsViewModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+    var breadcrumbCategory = Model.Product.SuitType ?? "Category";
+}
+
+<!-- Soft Background -->
+<div class="product-page-wrapper">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="product-breadcrumb">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb-luxury">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/ClientProduct">Shop</a></li>
+                    <li class="breadcrumb-item"><a href="/ClientProduct?category=@breadcrumbCategory">@breadcrumbCategory</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">@Model.Product.Name</li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Product Main Section -->
+        <div class="product-luxury">
+            <div class="row">
+                <!-- Left Column - Image Gallery -->
+                <div class="col-lg-5">
+                    <div class="product-gallery">
+                        <!-- Main Image -->
+                        <div class="main-image-container">
+                            <img src="@Model.Product.ImageUrl"
+                                 class="main-product-image"
+                                 alt="@Model.Product.Name"
+                                 id="mainProductImage"
+                                 onerror="this.src='https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800'">
+                        </div>
+
+                        <!-- Thumbnail Gallery -->
+                        @if (Model.ProductImages != null && Model.ProductImages.Any())
+                        {
+                            <div class="thumbnail-gallery">
+                                @for (int i = 0; i < Model.ProductImages.Take(4).Count(); i++)
+                                {
+                                    <div class="thumbnail-item @(i == 0 ? "active" : "")" onclick="changeImage('@Model.ProductImages[i]')">
+                                        <img src="@Model.ProductImages[i]" alt="Thumbnail @(i + 1)">
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Right Column - Product Details -->
+                <div class="col-lg-7">
+                    <div class="product-details-content">
+                        <!-- Suit Type Badge -->
+                        <div class="product-badge-wrapper">
+                            <span class="product-badge-luxury @(Model.Product.SuitType == "Two Piece" ? "badge-two" : "badge-three")">
+                                @Model.Product.SuitType
+                            </span>
+                        </div>
+
+                        <!-- Product Name -->
+                        <h1 class="product-name-luxury">@Model.Product.Name</h1>
+
+                        <!-- Price -->
+                        <div class="product-price-luxury">₨ @Model.Product.Price.ToString("N0")</div>
+
+                        <!-- Description -->
+                        <p class="product-description-luxury">@Model.Product.Description</p>
+
+                        <!-- Stock Status -->
+                        <div class="product-stock-luxury">
+                            <span class="@Model.StockStatusClass">
+                                <i class="bi bi-@(Model.IsInStock ? "check-circle-fill" : "x-circle-fill")"></i>
+                                @Model.StockStatus
+                                @if (Model.IsInStock)
+                                {
+                                    <span class="stock-count">(@Model.Product.StockQuantity available)</span>
+                                }
+                            </span>
+                        </div>
+
+                        <!-- Add to Cart Form -->
+                        <form asp-controller="ClientCart" asp-action="AddToCart" method="post" onsubmit="event.preventDefault(); cartManager.addToCartWithQuantity(@Model.Product.Id, document.getElementById('display-quantity').value, this.querySelector('button[type=submit]'));">
+                            <input type="hidden" name="productId" value="@Model.Product.Id" />
+                            <input type="hidden" name="quantity" id="form-quantity" value="1" />
+
+                            <!-- Quantity Selector -->
+                            <div class="quantity-section-luxury">
+                                <label for="display-quantity">Quantity:</label>
+                                <div class="quantity-selector-luxury">
+                                    <button type="button" class="quantity-btn-luxury" onclick="decrementDisplayQuantity()" @(Model.IsInStock ? "" : "disabled")>
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                    <input type="number" id="display-quantity" class="quantity-input-luxury"
+                                           value="1" min="1" max="@Model.Product.StockQuantity" readonly
+                                           @(Model.IsInStock ? "" : "disabled")>
+                                    <button type="button" class="quantity-btn-luxury" onclick="incrementDisplayQuantity()" @(Model.IsInStock ? "" : "disabled")>
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn-add-to-cart-luxury" @(Model.IsInStock ? "" : "disabled")>
+                                <i class="bi bi-bag-plus"></i> <span>Add to Cart</span>
+                            </button>
+                        </form>
+
+                        <!-- Shipping & Returns Box -->
+                        <div class="shipping-box-luxury">
+                            <h4 class="shipping-title">Shipping & Returns</h4>
+                            <div class="shipping-item-luxury">
+                                <i class="bi bi-truck"></i>
+                                <span>Free shipping on orders over ₨ 5000</span>
+                            </div>
+                            <div class="shipping-item-luxury">
+                                <i class="bi bi-arrow-return-left"></i>
+                                <span>30-day return policy</span>
+                            </div>
+                            <div class="shipping-item-luxury">
+                                <i class="bi bi-shield-check"></i>
+                                <span>100% authentic products</span>
+                            </div>
+                            <div class="shipping-item-luxury">
+                                <i class="bi bi-clock"></i>
+                                <span>Estimated delivery: 3-5 business days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle Divider -->
+        <div class="luxury-divider"></div>
+
+        <!-- You May Also Like Section -->
+        <section class="related-products-section py-5">
+            <div class="container">
+                <h2 class="related-title">You May Also Like</h2>
+                <p class="related-subtitle">Complete your look with these similar styles</p>
+
+                <div class="row g-4">
+                    @foreach (var relatedProduct in Model.RelatedProducts)
+                    {
+                        <div class="col-lg-3 col-md-4 col-6">
+                            <div class="product-card-related">
+                                <div class="product-image-wrapper-related">
+                                    <a href="@Url.Action("Details", new { id = relatedProduct.Id })">
+                                        <img src="@relatedProduct.ImageUrl" class="product-image-related" alt="@relatedProduct.Name"
+                                             onerror="this.src='https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500'">
+                                    </a>
+                                    <span class="product-badge-related @(relatedProduct.SuitType == "Two Piece" ? "badge-two" : "badge-three")">
+                                        @relatedProduct.SuitType
+                                    </span>
+                                    <button class="quick-add-btn" data-product-id="@relatedProduct.Id" title="Quick Add">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                </div>
+                                <div class="product-info-related">
+                                    <h3 class="product-title-related">
+                                        <a href="@Url.Action("Details", new { id = relatedProduct.Id })">@relatedProduct.Name</a>
+                                    </h3>
+                                    <div class="product-price-related">₨ @relatedProduct.Price.ToString("N0")</div>
+                                    <a href="@Url.Action("Details", new { id = relatedProduct.Id })" class="btn-view-related">
+                                        View Details
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- JavaScript Section -->
+<script>
+    // Quantity functions
+    let currentQty = 1;
+    const maxStock = @Model.Product.StockQuantity;
+
+    function decrementDisplayQuantity() {
+        if (currentQty > 1) {
+            currentQty--;
+            document.getElementById('display-quantity').value = currentQty;
+            document.getElementById('form-quantity').value = currentQty;
+        }
+    }
+
+    function incrementDisplayQuantity() {
+        if (currentQty < maxStock) {
+            currentQty++;
+            document.getElementById('display-quantity').value = currentQty;
+            document.getElementById('form-quantity').value = currentQty;
+        }
+    }
+
+    // Thumbnail image change
+    function changeImage(imageUrl) {
+        document.getElementById('mainProductImage').src = imageUrl;
+        document.querySelectorAll('.thumbnail-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        event.currentTarget.classList.add('active');
+    }
+</script>

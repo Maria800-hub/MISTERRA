@@ -1,0 +1,212 @@
+﻿@using MissTerra.Models
+@model IEnumerable<Product>
+@{
+    Layout = null;
+    var products = ViewBag.Products as List<Product> ?? new List<Product>();
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MISSTERA Diagnostic Tool</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        pre {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .product-id {
+            font-size: 24px;
+            font-weight: bold;
+            color: blue;
+        }
+
+        .id-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .id-item {
+            background: #e0e0e0;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 MISSTERA DIAGNOSTIC TOOL</h1>
+
+    <div class="card">
+        <h2>System Information</h2>
+        <p>Total Products in Database: <strong>@ViewBag.ProductCount</strong></p>
+        <p>First Product ID: <strong class="product-id">@ViewBag.FirstProductId</strong></p>
+
+        <h3>All Product IDs:</h3>
+        <div class="id-list">
+            @foreach (var product in products)
+            {
+                <span class="id-item">ID: @product.Id - @product.Name</span>
+            }
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>1. Database Connection Test</h2>
+        <button onclick="testDatabase()">Test Database Connection</button>
+        <div id="dbResult"></div>
+    </div>
+
+    <div class="card">
+        <h2>2. Product ID Test</h2>
+        <p>Test individual product IDs:</p>
+        <div>
+            @foreach (var product in products)
+            {
+                <button onclick="testProductId(@product.Id)">Test ID @product.Id</button>
+            }
+        </div>
+        <div id="idResult"></div>
+    </div>
+
+    <div class="card">
+        <h2>3. JavaScript Razor Rendering Test</h2>
+        <p>Testing if product IDs render correctly in JavaScript:</p>
+        <div id="razorTest"></div>
+        <button onclick="testRazorRendering()">Test Razor Rendering</button>
+    </div>
+
+    <div class="card">
+        <h2>4. All Available IDs</h2>
+        <button onclick="getAllIds()">Get All IDs from API</button>
+        <div id="allIds"></div>
+    </div>
+
+    <div class="card">
+        <h2>5. Manual Cart Test</h2>
+        <input type="number" id="manualId" value="1" min="1" max="100">
+        <button onclick="manualAddToCart()">Test Add to Cart</button>
+        <div id="manualResult"></div>
+    </div>
+
+    <div class="card">
+        <h2>6. Razor Rendered IDs</h2>
+        <p>These are the IDs as rendered by Razor:</p>
+        <ul>
+            @foreach (var product in products)
+            {
+                <li>Product @product.Id: @product.Name (ID in Razor: @product.Id)</li>
+            }
+        </ul>
+    </div>
+
+    <script>
+        // 1. Database test
+        function testDatabase() {
+            document.getElementById('dbResult').innerHTML = 'Testing...';
+            fetch('/Diagnostic/GetAllIds')
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('dbResult').innerHTML =
+                        '<pre class="success">✅ Database connected! IDs: ' + JSON.stringify(data) + '</pre>';
+                })
+                .catch(e => {
+                    document.getElementById('dbResult').innerHTML =
+                        '<pre class="error">❌ Error: ' + e + '</pre>';
+                });
+        }
+
+        // 2. Test specific product ID
+        function testProductId(id) {
+            document.getElementById('idResult').innerHTML = 'Testing ID ' + id + '...';
+            fetch('/Diagnostic/TestProductId/' + id)
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('idResult').innerHTML =
+                        '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                });
+        }
+
+        // 3. Test Razor rendering
+        function testRazorRendering() {
+            let output = '';
+            @foreach (var product in products.Take(5))
+            {
+                    @:output += 'Product @product.Id: @product.Name<br>';
+            }
+            document.getElementById('razorTest').innerHTML = output;
+        }
+
+        // 4. Get all IDs
+        function getAllIds() {
+            fetch('/Diagnostic/GetAllIds')
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('allIds').innerHTML =
+                        '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                });
+        }
+
+        // 5. Manual add to cart
+        function manualAddToCart() {
+            let id = document.getElementById('manualId').value;
+            document.getElementById('manualResult').innerHTML = 'Adding ID ' + id + '...';
+
+            fetch('/ClientCart/AddToCart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId: parseInt(id), quantity: 1 })
+            })
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('manualResult').innerHTML =
+                    '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            })
+            .catch(e => {
+                document.getElementById('manualResult').innerHTML =
+                    '<pre class="error">❌ ' + e + '</pre>';
+            });
+        }
+    </script>
+
+    <div class="card">
+        <h2>📋 Diagnostic Summary</h2>
+        <p>Run all tests above and note:</p>
+        <ul>
+            <li>Do all IDs appear correctly in the "All Product IDs" list?</li>
+            <li>Does the Database Connection test return all IDs?</li>
+            <li>Does the Manual Cart Test work with a specific ID?</li>
+        </ul>
+    </div>
+</body>
+</html>

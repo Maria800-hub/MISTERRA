@@ -1,0 +1,103 @@
+﻿@model MissTerra.ViewModels.AboutViewModel
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<!-- Page Header -->
+<section class="page-header-about">
+    <div class="container">
+        <h1 class="page-title-about">Our Story</h1>
+        <p class="page-subtitle-about">Discover the passion behind MISSTERA</p>
+    </div>
+</section>
+
+<!-- Our Story Section -->
+<section class="story-section py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="story-image">
+                    <img src="/images/about/story.jpg" alt="Our Story" class="img-fluid"
+                         onerror="this.src='https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800'">
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="story-content">
+                    <span class="story-badge">Since 2026</span>
+                    <h2 class="story-title">The MISSTERA Journey</h2>
+                    <p class="story-text">
+                        Missterra is a modern fashion brand created to bring high-quality, premium women’s wear at accessible and affordable prices, because we believe luxury should never feel out of reach. Every piece is thoughtfully designed with careful attention to fabric, stitching, and finishing, ensuring elegance, comfort, and lasting quality in every detail. Our goal is to introduce fresh, trend-conscious yet timeless styles through regular new arrivals and exclusive articles that keep your wardrobe refined and up to date. At Missterra, we combine sophistication with affordability, so every woman can dress with confidence, express her individuality, and experience luxury without compromise.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Brand Values Section -->
+<section class="values-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-subtitle">WHAT WE STAND FOR</span>
+            <h2 class="section-title">Our Core Values</h2>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var value in Model.BrandValues)
+            {
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="@(100 * Model.BrandValues.IndexOf(value))">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-@value.Icon"></i>
+                        </div>
+                        <h3 class="value-title">@value.Title</h3>
+                        <p class="value-description">@value.Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Team Section - Simple Names Only -->
+<section class="team-section-simple py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="section-subtitle">THE FACES BEHIND MISSTERA</span>
+            <h2 class="section-title">Meet Our Team</h2>
+        </div>
+
+        <div class="row justify-content-center g-4">
+            <!-- Muhammad Tariq Siyal -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <div class="team-minimal-card">
+                    <h3 class="team-minimal-name">Khadija Abbas</h3>
+                    <p class="team-minimal-position">Founder & Creative Director</p>
+                </div>
+            </div>
+
+            <!-- Maria Subhan -->
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="team-minimal-card">
+                    <h3 class="team-minimal-name">Maria Subhan</h3>
+                    <p class="team-minimal-position">Technical Lead & Developer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Call to Action - Reduced Width -->
+<section class="cta-section-limited py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="cta-box-limited text-center">
+                    <h2 class="cta-title-limited">Ready to Elevate Your Style?</h2>
+                    <p class="cta-text-limited">Explore our latest collection and find your perfect piece.</p>
+                    <a href="/ClientProduct" class="btn-cta-limited">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

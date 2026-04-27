@@ -1,0 +1,85 @@
+﻿@model MissTerra.ViewModels.ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<!-- Page Header -->
+<section class="page-header-slim">
+    <div class="color-bar"></div>
+    <div class="container">
+        <h1 class="page-title-slim">My Profile</h1>
+        <p class="page-subtitle-slim">Manage your account</p>
+    </div>
+</section>
+
+<!-- Success Message -->
+@if (TempData["Success"] != null)
+{
+    <div class="container mt-3">
+        <div class="alert alert-success">@TempData["Success"]</div>
+    </div>
+}
+
+<!-- Profile Section -->
+<section class="profile-section py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="profile-sidebar">
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+                    <h4>@Model.FullName</h4>
+                    <p>@Model.Email</p>
+
+                    <div class="profile-menu">
+                        <a href="@Url.Action("Profile")" class="profile-menu-item active">
+                            <i class="bi bi-person"></i> Profile
+                        </a>
+                        <a href="@Url.Action("ChangePassword")" class="profile-menu-item">
+                            <i class="bi bi-key"></i> Change Password
+                        </a>
+                        <a href="@Url.Action("History", "ClientOrder")" class="profile-menu-item">
+                            <i class="bi bi-box"></i> My Orders
+                        </a>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="profile-menu-item logout">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="profile-card">
+                    <h3>Edit Profile</h3>
+
+                    <form asp-controller="Account" asp-action="Profile" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                            <input asp-for="PhoneNumber" class="form-control" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn-save">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

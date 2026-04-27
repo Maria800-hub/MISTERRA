@@ -1,0 +1,991 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using MissTerra.Services
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@inject NotificationService NotificationService
+@{
+    var unreadCount = await NotificationService.GetUnreadCount();
+    var recentNotifications = await NotificationService.GetRecentNotifications(5);
+    var currentUser = await UserManager.GetUserAsync(User);
+    var userName = currentUser?.UserName?.Split('@')[0] ?? "Admin";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MISSTERA Admin</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Admin CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fb;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #2c3e50 0%, #1e2b37 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .sidebar-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .sidebar-logo span {
+            color: #d4a5a5;
+        }
+
+        .admin-badge {
+            background: rgba(212, 165, 165, 0.2);
+            color: #d4a5a5;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 1.5rem 1rem;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            padding: 0.9rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(212, 165, 165, 0.15);
+            color: white;
+            padding-left: 1.5rem;
+        }
+
+        .sidebar-menu a.active {
+            background: #d4a5a5;
+            color: white;
+            box-shadow: 0 5px 15px rgba(212, 165, 165, 0.3);
+        }
+
+        .sidebar-menu i {
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        /* Main Content */
+        .admin-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        /* Top Navbar */
+        .admin-topbar {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .page-title-area h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .page-title-area p {
+            color: #95a5a6;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* Notification Dropdown Styles */
+        .admin-notification {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .admin-notification i {
+            font-size: 1.3rem;
+            color: #95a5a6;
+            transition: color 0.3s ease;
+        }
+
+        .admin-notification:hover i {
+            color: #d4a5a5;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #d4a5a5;
+            color: white;
+            font-size: 0.65rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        .notification-dropdown {
+            width: 350px;
+            padding: 0;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            margin-top: 0.5rem;
+        }
+
+        .notification-header {
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            background: #f8f9fa;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .notification-header h6 {
+            margin: 0;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .notification-header small {
+            color: #95a5a6;
+            font-size: 0.75rem;
+        }
+
+        .notification-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 1rem;
+            border-bottom: 1px solid #f8f9fa;
+            white-space: normal;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: block;
+        }
+
+        .notification-item:hover {
+            background: #f8f9fa;
+        }
+
+        .notification-item.unread {
+            background: rgba(212, 165, 165, 0.05);
+        }
+
+        .notification-item.unread:hover {
+            background: rgba(212, 165, 165, 0.1);
+        }
+
+        .notification-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content h6 {
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .notification-content p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        .notification-time {
+            color: #adb5bd;
+            font-size: 0.7rem;
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            background: #d4a5a5;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .notification-footer {
+            padding: 1rem;
+            border-top: 1px solid #f0f0f0;
+            background: #f8f9fa;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .notification-footer a {
+            color: #d4a5a5;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .notification-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @@keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            background: #f8f9fa;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .admin-user:hover {
+            background: #d4a5a5;
+            color: white;
+        }
+
+        .admin-user:hover .admin-user-info p {
+            color: white;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            background: #d4a5a5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .admin-user-info {
+            line-height: 1.3;
+        }
+
+        .admin-user-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .admin-user-info p {
+            font-size: 0.75rem;
+            margin: 0;
+            color: #95a5a6;
+        }
+
+        .admin-user:hover .admin-user-info h4,
+        .admin-user:hover .admin-user-info p {
+            color: white;
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            margin-bottom: 2rem;
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 165, 165, 0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #d4a5a5, #c48b8b);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .stat-content h3 {
+            font-size: 0.9rem;
+            color: #95a5a6;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .stat-content .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            line-height: 1.2;
+        }
+
+        .stat-content .stat-desc {
+            font-size: 0.8rem;
+            color: #95a5a6;
+        }
+
+        /* Tables */
+        .table-responsive {
+            border-radius: 15px;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e9ecef;
+            padding: 1rem;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            color: #4a4a4a;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Badges */
+        .badge {
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            border-radius: 30px;
+            font-size: 0.75rem;
+        }
+
+        .badge.bg-pink {
+            background: #d4a5a5 !important;
+            color: white;
+        }
+
+        .badge.bg-green {
+            background: #a8bbb0 !important;
+            color: white;
+        }
+
+        .badge.bg-success {
+            background: #10b981 !important;
+        }
+
+        .badge.bg-warning {
+            background: #f59e0b !important;
+            color: #2c3e50;
+        }
+
+        .badge.bg-danger {
+            background: #ef4444 !important;
+        }
+
+        .badge.bg-info {
+            background: #3b82f6 !important;
+        }
+
+        /* Buttons */
+        .btn-admin {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-admin-primary {
+            background: #d4a5a5;
+            color: white;
+        }
+
+        .btn-admin-primary:hover {
+            background: #c48b8b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 165, 165, 0.3);
+        }
+
+        .btn-admin-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .btn-admin-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-admin-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Alerts */
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 1rem 1.5rem;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-left: 4px solid #ef4444;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border-left: 4px solid #f59e0b;
+        }
+
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            border-left: 4px solid #3b82f6;
+        }
+
+        /* Responsive */
+        @@media (max-width: 992px) {
+            .admin-sidebar {
+                width: 80px;
+            }
+
+            .sidebar-header h3, .sidebar-menu a span {
+                display: none;
+            }
+
+            .admin-main {
+                margin-left: 80px;
+            }
+        }
+
+        @@media (max-width: 768px) {
+            .admin-sidebar {
+                width: 0;
+                left: -280px;
+            }
+
+            .admin-main {
+                margin-left: 0;
+            }
+
+            .admin-topbar {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .notification-dropdown {
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="sidebar-header">
+            <a href="/Admin/Dashboard" class="sidebar-logo">
+                MISSTERA<span>.</span>
+            </a>
+            <div class="admin-badge">Admin Panel</div>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/Admin/Dashboard" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/Admin/Products" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Products" ? "active" : "")">
+                    <i class="bi bi-grid"></i>
+                    <span>Products</span>
+                </a>
+            </li>
+            <li>
+                <a href="/Admin/Orders" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Orders" ? "active" : "")">
+                    <i class="bi bi-truck"></i>
+                    <span>Orders</span>
+                </a>
+            </li>
+            <li>
+                <a href="/Admin/Users" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Users" ? "active" : "")">
+                    <i class="bi bi-people"></i>
+                    <span>Users</span>
+                </a>
+            </li>
+            <li style="margin-top: 2rem;">
+                <a href="/">
+                    <i class="bi bi-house-door"></i>
+                    <span>Back to Site</span>
+                </a>
+            </li>
+            <li>
+                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" style="background: none; border: none; width: 100%; text-align: left; color: rgba(255,255,255,0.7); padding: 0.9rem 1.2rem;">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+        <!-- Top Bar -->
+        <div class="admin-topbar">
+            <div class="page-title-area">
+                <h2>@ViewData["Title"]</h2>
+                <p>Welcome back, @userName</p>
+            </div>
+            <div class="admin-profile">
+                <!-- Notification Dropdown -->
+                <div class="admin-notification dropdown">
+                    <a href="#" class="nav-link" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-bell"></i>
+                        @if (unreadCount > 0)
+                        {
+                            <span class="notification-badge">@unreadCount</span>
+                        }
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                        <div class="notification-header">
+                            <h6>Notifications</h6>
+                            <small class="text-muted">You have @unreadCount unread messages</small>
+                        </div>
+                        
+                        <div class="notification-list">
+                            @if (recentNotifications.Any())
+                            {
+                                @foreach (var notification in recentNotifications)
+                                {
+                                    <a href="@(notification.Link ?? "#")" class="notification-item @(notification.IsRead ? "" : "unread")">
+                                        <div style="display: flex; gap: 1rem; align-items: start;">
+                                            <div class="notification-icon" style="background: @(notification.Type switch {
+                                                "Order" => "#10b981",
+                                                "Stock" => "#f59e0b",
+                                                "User" => "#3b82f6",
+                                                _ => "#6c757d"
+                                            });">
+                                                <i class="bi @notification.Icon"></i>
+                                            </div>
+                                            <div class="notification-content">
+                                                <h6>@notification.Title</h6>
+                                                <p>@notification.Message</p>
+                                                <small class="notification-time">@notification.CreatedAt.ToString("hh:mm tt")</small>
+                                            </div>
+                                            @if (!notification.IsRead)
+                                            {
+                                                <span class="unread-dot"></span>
+                                            }
+                                        </div>
+                                    </a>
+                                }
+                            }
+                            else
+                            {
+                                <div class="text-center py-4">
+                                    <i class="bi bi-bell-slash" style="font-size: 2rem; color: #dee2e6;"></i>
+                                    <p class="text-muted mt-2">No notifications</p>
+                                </div>
+                            }
+                        </div>
+                        
+                        <div class="notification-footer">
+                            <a href="/Admin/Notifications">View All Notifications</a>
+                            @if (unreadCount > 0)
+                            {
+                                <a href="/Admin/Notifications/MarkAllRead" style="float: right; color: #6c757d;">
+                                    Mark all as read
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile -->
+                <div class="admin-user">
+                    <div class="admin-avatar">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <div class="admin-user-info">
+                        <h4>@userName</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <!-- Main Content Body -->
+        <div class="content-body">
+            @RenderBody()
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Auto-hide alerts after 5 seconds
+        setTimeout(function() {
+            document.querySelectorAll('.alert').forEach(function(alert) {
+                alert.classList.remove('show');
+                setTimeout(function() { alert.remove(); }, 300);
+            });
+        }, 5000);
+
+        // Refresh notification count every 30 seconds
+        setInterval(function() {
+            $.get('/Admin/Notifications/GetUnreadCount', function(data) {
+                var badge = document.querySelector('.notification-badge');
+                if (data.count > 0) {
+                    if (badge) {
+                        badge.textContent = data.count;
+                    } else {
+                        var newBadge = document.createElement('span');
+                        newBadge.className = 'notification-badge';
+                        newBadge.textContent = data.count;
+                        document.querySelector('.admin-notification a').appendChild(newBadge);
+                    }
+                } else {
+                    if (badge) {
+                        badge.remove();
+                    }
+                }
+            });
+        }, 30000);
+    </script>
+    <!-- SignalR for Real-time Notifications -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+<script>
+    // Initialize SignalR connection
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/notificationHub")
+        .withAutomaticReconnect()
+        .build();
+
+    // Play notification sound
+    function playNotificationSound() {
+        try {
+            const audio = new Audio('/sounds/notification.mp3');
+            audio.volume = 0.5;
+            audio.play().catch(e => console.log("Sound play skipped:", e.message));
+        } catch(e) {
+            console.log("Sound not supported");
+        }
+    }
+
+    // Show browser notification
+    function showBrowserNotification(title, body, type = 'info') {
+        if (Notification.permission === 'granted') {
+            new Notification(title, { 
+                body: body, 
+                icon: '/images/logo.png',
+                tag: type,
+                silent: false
+            });
+        } else if (Notification.permission !== 'denied') {
+            Notification.requestPermission();
+        }
+    }
+
+    // Show toast notification in admin panel
+    function showToastNotification(title, message, type = 'success') {
+        // Create toast container if not exists
+        let container = document.getElementById('toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.id = 'toast-container';
+            container.className = 'position-fixed top-0 end-0 p-3';
+            container.style.cssText = 'z-index: 9999; max-width: 350px;';
+            document.body.appendChild(container);
+        }
+        
+        const toast = document.createElement('div');
+        const bgColor = type === 'success' ? '#10b981' : (type === 'warning' ? '#f59e0b' : '#3b82f6');
+        
+        toast.className = 'toast align-items-center border-0 show mb-2';
+        toast.style.cssText = `background: ${bgColor}; color: white; border-radius: 8px; animation: slideIn 0.3s ease;`;
+        
+        toast.innerHTML = `
+            <div class="d-flex align-items-center p-3">
+                <i class="bi bi-${type === 'success' ? 'check-circle-fill' : (type === 'warning' ? 'exclamation-triangle-fill' : 'info-circle-fill')} me-2"></i>
+                <div class="flex-grow-1">
+                    <strong>${title}</strong><br>
+                    <small>${message}</small>
+                </div>
+                <button type="button" class="btn-close btn-close-white ms-2"></button>
+            </div>
+        `;
+        
+        container.appendChild(toast);
+        
+        toast.querySelector('.btn-close').onclick = () => {
+            toast.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        };
+        
+        setTimeout(() => {
+            if (toast.parentNode) {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }
+        }, 5000);
+    }
+
+    // Update notification badge count
+    function updateNotificationBadge() {
+        fetch('/Admin/Notifications/GetUnreadCount')
+            .then(res => res.json())
+            .then(data => {
+                const badge = document.querySelector('.notification-badge');
+                if (data.count > 0) {
+                    if (badge) {
+                        badge.textContent = data.count;
+                    } else {
+                        const newBadge = document.createElement('span');
+                        newBadge.className = 'notification-badge';
+                        newBadge.textContent = data.count;
+                        const notificationIcon = document.querySelector('.admin-notification a');
+                        if (notificationIcon) notificationIcon.appendChild(newBadge);
+                    }
+                } else {
+                    if (badge) badge.remove();
+                }
+            })
+            .catch(err => console.log("Failed to update badge:", err));
+    }
+
+    // Start connection
+    connection.start()
+        .then(() => {
+            console.log("✅ SignalR connected");
+            updateNotificationBadge();
+        })
+        .catch(err => console.error("❌ SignalR connection error:", err));
+
+    // Reconnection handling
+    connection.onreconnecting((error) => {
+        console.log("SignalR reconnecting:", error);
+    });
+
+    connection.onreconnected((connectionId) => {
+        console.log("SignalR reconnected:", connectionId);
+        updateNotificationBadge();
+    });
+
+    // ============================================
+    // EVENT LISTENERS
+    // ============================================
+
+    // Listen for new orders
+    connection.on("NewOrder", (orderNumber, customerName) => {
+        console.log(`📦 New order received: #${orderNumber} from ${customerName}`);
+        playNotificationSound();
+        showBrowserNotification("New Order!", `Order #${orderNumber} from ${customerName}`);
+        showToastNotification("New Order!", `Order #${orderNumber} from ${customerName}`, "success");
+        updateNotificationBadge();
+        
+        // Optional: Reload dashboard to update stats
+        if (window.location.pathname.includes('/Admin/Dashboard')) {
+            setTimeout(() => location.reload(), 2000);
+        }
+    });
+
+    // Listen for new products
+    connection.on("NewProduct", (productName) => {
+        console.log(`🆕 New product added: ${productName}`);
+        playNotificationSound();
+        showBrowserNotification("New Product Added!", `${productName} is now available`);
+        showToastNotification("New Product!", `${productName} has been added to the store`, "info");
+        updateNotificationBadge();
+    });
+
+    // Listen for low stock alerts
+    connection.on("LowStock", (productName, stockQuantity) => {
+        console.log(`⚠️ Low stock alert: ${productName} has only ${stockQuantity} left`);
+        playNotificationSound();
+        showBrowserNotification("Low Stock Alert!", `${productName} has only ${stockQuantity} units left`);
+        showToastNotification("Low Stock!", `${productName} has only ${stockQuantity} left`, "warning");
+        updateNotificationBadge();
+    });
+
+    // Listen for general notifications
+    connection.on("ReceiveNotification", (title, message, type) => {
+        console.log(`📢 Notification: ${title} - ${message}`);
+        playNotificationSound();
+        showBrowserNotification(title, message);
+        showToastNotification(title, message, type || 'info');
+        updateNotificationBadge();
+    });
+
+    // Request notification permission on page load
+    if (Notification.permission === 'default') {
+        Notification.requestPermission();
+    }
+    
+    // Add animation styles
+    const style = document.createElement('style');
+    style.textContent = `
+        @@keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @@keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    console.log("✅ SignalR notification system ready");
+</script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

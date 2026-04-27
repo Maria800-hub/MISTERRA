@@ -1,0 +1,160 @@
+﻿@model MissTerra.Models.Order
+@{
+    ViewData["Title"] = $"Order Details - #{Model.Id}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Order Details - #@Model.Id.ToString("D6")</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Orders
+    </a>
+</div>
+
+<div class="row">
+    <!-- Order Information -->
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Order Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="150">Order Date:</th>
+                        <td>@Model.OrderDate.ToString("dd MMM yyyy, hh:mm tt")</td>
+                    </tr>
+                    <tr>
+                        <th>Order Status:</th>
+                        <td>
+                            <form asp-action="UpdateStatus" method="post" style="display: inline;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.Id" />
+                                <select name="status" class="form-select form-select-sm" style="width: auto; display: inline-block;" onchange="this.form.submit()">
+                                    <option value="Pending" selected="@(Model.OrderStatus == "Pending")">Pending</option>
+                                    <option value="Confirmed" selected="@(Model.OrderStatus == "Confirmed")">Confirmed</option>
+                                    <option value="Processing" selected="@(Model.OrderStatus == "Processing")">Processing</option>
+                                    <option value="Shipped" selected="@(Model.OrderStatus == "Shipped")">Shipped</option>
+                                    <option value="Delivered" selected="@(Model.OrderStatus == "Delivered")">Delivered</option>
+                                    <option value="Cancelled" selected="@(Model.OrderStatus == "Cancelled")">Cancelled</option>
+                                </select>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Total Amount:</th>
+                        <td><strong>₨ @Model.TotalAmount.ToString("N0")</strong></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Information -->
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Customer Information</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="150">Customer Name:</th>
+                        <td>@Model.CustomerName</td>
+                    </tr>
+                    <tr>
+                        <th>Email:</th>
+                        <td>@Model.CustomerEmail</td>
+                    </tr>
+                    <tr>
+                        <th>Phone:</th>
+                        <td>@Model.CustomerPhone</td>
+                    </tr>
+                    <tr>
+                        <th>Shipping Address:</th>
+                        <td>@Model.ShippingAddress</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Order Items -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">Order Items</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th class="text-end">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.OrderItems != null && Model.OrderItems.Any())
+                    {
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        @if (item.Product?.ImageUrl != null)
+                                        {
+                                            <img src="@item.Product.ImageUrl" alt="@item.Product.Name" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;" />
+                                        }
+                                        <span>@item.Product?.Name ?? "Product"</span>
+                                    </div>
+                                </td>
+                                <td>₨ @item.Price.ToString("N0")</td>
+                                <td>@item.Quantity</td>
+                                <td class="text-end">₨ @((item.Price * item.Quantity).ToString("N0"))</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">No items found</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="table-light">
+                        <td colspan="3" class="text-end fw-bold">Subtotal:</td>
+                        <td class="text-end">₨ @Model.OrderItems?.Sum(i => i.Price * i.Quantity).ToString("N0")</td>
+                    </tr>
+                    <tr class="table-light">
+                        <td colspan="3" class="text-end fw-bold">Shipping:</td>
+                        <td class="text-end">₨ 200</td>
+                    </tr>
+                    <tr class="table-active">
+                        <td colspan="3" class="text-end fw-bold fs-5">Total:</td>
+                        <td class="text-end fs-5 fw-bold text-danger">₨ @Model.TotalAmount.ToString("N0")</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back to Orders
+    </a>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-submit when status changes
+        document.querySelectorAll('select[name="status"]').forEach(select => {
+            select.addEventListener('change', function() {
+                this.form.submit();
+            });
+        });
+    </script>
+}
